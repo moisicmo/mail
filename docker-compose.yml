@@ -8,6 +8,13 @@ services:
     env_file: .env.docker
     volumes:
       - mailflare-data:/data
+    networks:
+      - default
+      - luminia_default
 
 volumes:
   mailflare-data:
+
+networks:
+  luminia_default:
+    external: true
