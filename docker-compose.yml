@@ -1,0 +1,13 @@
+services:
+  mailflare:
+    image: ghcr.io/hieunc229/mailflare:latest
+    container_name: mailflare
+    restart: unless-stopped
+    ports:
+      - "3100:3000"
+    env_file: .env.docker
+    volumes:
+      - mailflare-data:/data
+
+volumes:
+  mailflare-data:
